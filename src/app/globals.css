@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  html {
+    background-color: #0f1117;
+    color: #e2e8f0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Focus ring — visible for keyboard users, invisible on mouse click */
+  :focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Reusable card surface */
+  .card {
+    @apply bg-surface-raised border border-surface-border rounded-xl p-6;
+  }
+
+  /* Status pill */
+  .status-draft     { @apply text-xs font-mono font-medium text-status-draft    bg-status-draft/10    px-2 py-0.5 rounded-full; }
+  .status-published { @apply text-xs font-mono font-medium text-status-published bg-status-published/10 px-2 py-0.5 rounded-full; }
+  .status-archived  { @apply text-xs font-mono font-medium text-status-archived  bg-status-archived/10  px-2 py-0.5 rounded-full; }
+
+  /* Role badge */
+  .role-admin  { @apply text-xs font-mono font-medium text-role-admin  bg-role-admin/10  px-2 py-0.5 rounded-full; }
+  .role-writer { @apply text-xs font-mono font-medium text-role-writer bg-role-writer/10 px-2 py-0.5 rounded-full; }
+  .role-reader { @apply text-xs font-mono font-medium text-role-reader bg-role-reader/10 px-2 py-0.5 rounded-full; }
+
+  /* Primary button */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           bg-accent text-white font-medium text-sm
+           hover:bg-accent-hover transition-colors
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           bg-transparent text-slate-400 font-medium text-sm
+           hover:bg-surface-border hover:text-slate-200 transition-colors;
+  }
+
+  /* Danger button */
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           bg-red-600/20 text-red-400 font-medium text-sm
+           hover:bg-red-600/30 transition-colors;
+  }
+
+  /* Text input / textarea */
+  .input {
+    @apply w-full bg-surface-raised border border-surface-border rounded-lg
+           px-3 py-2 text-sm text-slate-200 placeholder-slate-500
+           focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent
+           transition-colors;
+  }
+
+  /* Select */
+  .select {
+    @apply input appearance-none cursor-pointer;
+  }
+}
